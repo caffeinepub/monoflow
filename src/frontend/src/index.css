@@ -1,0 +1,231 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* MonoFlow light palette */
+    --background: 0.978 0.006 240;
+    --foreground: 0.22 0.04 255;
+    --card: 1 0 0;
+    --card-foreground: 0.22 0.04 255;
+    --popover: 1 0 0;
+    --popover-foreground: 0.22 0.04 255;
+    --primary: 0.62 0.19 222;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.94 0.01 240;
+    --secondary-foreground: 0.22 0.04 255;
+    --muted: 0.94 0.01 240;
+    --muted-foreground: 0.52 0.03 255;
+    --accent: 0.94 0.03 222;
+    --accent-foreground: 0.22 0.04 255;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1 0 0;
+    --border: 0.9 0.01 240;
+    --input: 0.9 0.01 240;
+    --ring: 0.62 0.19 222;
+
+    /* Semantic extras */
+    --flow-accent: 0.62 0.19 222;
+    --flow-done: 0.72 0.18 145;
+    --flow-warning: 0.72 0.2 50;
+    --flow-snooze: 0.68 0.15 50;
+
+    --chart-1: 0.62 0.19 222;
+    --chart-2: 0.72 0.18 145;
+    --chart-3: 0.72 0.2 50;
+    --chart-4: 0.68 0.15 310;
+    --chart-5: 0.65 0.17 180;
+    --sidebar: 0.978 0.006 240;
+    --sidebar-foreground: 0.22 0.04 255;
+    --sidebar-primary: 0.62 0.19 222;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0.03 222;
+    --sidebar-accent-foreground: 0.22 0.04 255;
+    --sidebar-border: 0.9 0.01 240;
+    --sidebar-ring: 0.62 0.19 222;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --background: 0.14 0.025 255;
+    --foreground: 0.96 0.01 240;
+    --card: 0.2 0.03 255;
+    --card-foreground: 0.96 0.01 240;
+    --popover: 0.24 0.03 255;
+    --popover-foreground: 0.96 0.01 240;
+    --primary: 0.68 0.19 222;
+    --primary-foreground: 0.14 0.025 255;
+    --secondary: 0.26 0.03 255;
+    --secondary-foreground: 0.96 0.01 240;
+    --muted: 0.26 0.03 255;
+    --muted-foreground: 0.62 0.03 255;
+    --accent: 0.26 0.04 222;
+    --accent-foreground: 0.96 0.01 240;
+    --destructive: 0.68 0.22 22;
+    --destructive-foreground: 0.14 0.025 255;
+    --border: 0.3 0.03 255;
+    --input: 0.3 0.03 255;
+    --ring: 0.68 0.19 222;
+
+    --flow-accent: 0.68 0.19 222;
+    --flow-done: 0.75 0.18 145;
+    --flow-warning: 0.75 0.2 50;
+    --flow-snooze: 0.7 0.15 50;
+
+    --chart-1: 0.68 0.19 222;
+    --chart-2: 0.75 0.18 145;
+    --chart-3: 0.75 0.2 50;
+    --chart-4: 0.7 0.15 310;
+    --chart-5: 0.68 0.17 180;
+    --sidebar: 0.2 0.03 255;
+    --sidebar-foreground: 0.96 0.01 240;
+    --sidebar-primary: 0.68 0.19 222;
+    --sidebar-primary-foreground: 0.14 0.025 255;
+    --sidebar-accent: 0.26 0.04 222;
+    --sidebar-accent-foreground: 0.96 0.01 240;
+    --sidebar-border: 0.3 0.03 255;
+    --sidebar-ring: 0.68 0.19 222;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", "Inter", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@layer utilities {
+  .font-mono-timer {
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  /* Card swipe animations */
+  .card-done-exit {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 150ms ease, transform 150ms ease;
+  }
+
+  /* Capture sheet */
+  .sheet-enter {
+    transform: translateY(0%);
+    transition: transform 200ms ease-out;
+  }
+  .sheet-exit {
+    transform: translateY(100%);
+    transition: transform 200ms ease-in;
+  }
+
+  /* Session modal */
+  .session-enter {
+    animation: session-scale-in 200ms ease forwards;
+  }
+  @keyframes session-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Toast slide up */
+  .toast-enter {
+    animation: toast-slide-up 200ms ease forwards;
+  }
+  @keyframes toast-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Prevent text selection during drag */
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Now card accent border */
+  .now-card {
+    border-left: 4px solid oklch(var(--flow-accent));
+  }
+
+  /* Priority dots */
+  .dot-high {
+    background-color: oklch(0.6 0.22 25);
+  }
+  .dot-medium {
+    background-color: oklch(0.72 0.2 50);
+  }
+  .dot-low {
+    background-color: oklch(0.65 0.01 255);
+  }
+
+  /* Tag chip colors */
+  .tag-study {
+    @apply bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300;
+  }
+  .tag-work {
+    @apply bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300;
+  }
+  .tag-personal {
+    @apply bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300;
+  }
+  .tag-errand {
+    @apply bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300;
+  }
+  .tag-idea {
+    @apply bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300;
+  }
+
+  /* Swipe hint overlays */
+  .swipe-hint-done {
+    background-color: oklch(0.72 0.18 145 / 0.15);
+  }
+  .swipe-hint-snooze {
+    background-color: oklch(0.72 0.2 50 / 0.15);
+  }
+}
